@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>昔阳县峰豪无人机驾校 | CAAC中大型无人机机长培训</title>
+  <meta name="description" content="昔阳县峰豪无人机驾校，CAAC官方认证中大型无人机机长培训，理论+实操+地面站一站式通关，昔阳县航空模型运动协会技术支持">
+  <style>
+    /* ===== 全局变量 ===== */
+    :root {
+      --primary: #0056b3;
+      --primary-dark: #003d82;
+      --secondary: #00a8cc;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --gray: #6c757d;
+      --border: #dee2e6;
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+      --radius: 12px;
+    }
+    
+    /* ===== 基础重置 ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, "Microsoft YaHei", "Segoe UI", sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background: #f5f7fa;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; }
+    
+    /* ===== 布局容器 ===== */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* ===== 顶部品牌区 ===== */
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 2rem 1rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: float 20s infinite linear;
+    }
+    @keyframes float {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .header-content { position: relative; z-index: 2; }
+    .logo {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .brand-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+    }
+    .brand-subtitle {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 1rem;
+    }
+    .tech-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      backdrop-filter: blur(5px);
+    }
+    
+    /* ===== 导航栏 ===== */
+    .navbar {
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+      padding: 0.8rem 0;
+    }
+    .nav-list {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-weight: 500;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+      position: relative;
+      cursor: pointer;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary);
+    }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    
+    /* ===== 通用模块样式 ===== */
+    .section {
+      background: white;
+      margin: 1.5rem auto;
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      max-width: 1000px;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid var(--light);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title::before {
+      content: "✈️";
+      font-size: 1.3rem;
+    }
+    
+    /* ===== 优势卡片 ===== */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .feature-card {
+      background: var(--light);
+      padding: 1.2rem;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .feature-text {
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+    
+    /* ===== 课程列表 ===== */
+    .course-list {
+      display: grid;
+      gap: 1.2rem;
+    }
+    .course-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      position: relative;
+      transition: all 0.2s;
+    }
+    .course-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(0,86,179,0.15);
+    }
+    .course-card.hot::before {
+      content: "🔥 热门";
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      background: var(--warning);
+      color: #333;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .course-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+    }
+    .course-name {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    .course-price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--danger);
+    }
+    .course-desc {
+      color: var(--gray);
+      margin: 0.8rem 0;
+      font-size: 0.95rem;
+    }
+    .course-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin: 1rem 0;
+    }
+    .course-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-block {
+      width: 100%;
+      justify-content: center;
+    }
+    .btn-success {
+      background: var(--success);
+    }
+    .btn-success:hover {
+      background: #218838;
+    }
+    
+    /* ===== 表单样式 ===== */
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0,86,179,0.1);
+    }
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236c757d'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1em;
+      padding-right: 2.5rem;
+    }
+    .form-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+    .form-check input {
+      margin-top: 0.3rem;
+      width: 1rem;
+      height: 1rem;
+    }
+    .form-tip {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-top: 0.3rem;
+    }
+    .msg {
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      display: none;
+      font-weight: 500;
+    }
+    .msg.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+    .msg.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+    
+    /* ===== 题库样式 ===== */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .quiz-progress {
+      font-size: 0.95rem;
+      color: var(--gray);
+    }
+    .quiz-question {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem;
+      background: var(--light);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .quiz-option:hover {
+      border-color: var(--secondary);
+      background: #f0f7ff;
+    }
+    .quiz-option.selected {
+      border-color: var(--primary);
+      background: #e6f0ff;
+      position: relative;
+    }
+    .quiz-option.selected::before {
+      content: "✓";
+      position: absolute;
+      right: 1rem;
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    .quiz-option input {
+      width: 1.2rem;
+      height: 1.2rem;
+      accent-color: var(--primary);
+    }
+    .quiz-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .quiz-result {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 8px;
+      display: none;
+    }
+    .quiz-result.show {
+      display: block;
+      animation: fadeIn 0.3s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .quiz-result.correct {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .quiz-result.wrong {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .quiz-explanation {
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .quiz-score {
+      text-align: center;
+      padding: 2rem;
+      background: var(--light);
+      border-radius: var(--radius);
+      margin-top: 1rem;
+      display: none;
+    }
+    .quiz-score.show {
+      display: block;
+    }
+    .score-number {
+      font-size: 3rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 0.5rem 0;
+    }
+    .score-tip {
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+    
+    /* ===== 联系信息 ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-icon {
+      font-size: 1.8rem;
+      min-width: 40px;
+      text-align: center;
+    }
+    .contact-text strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: var(--primary);
+    }
+    .map-placeholder {
+      background: linear-gradient(135deg, #e9ecef, #dee2e6);
+      border-radius: var(--radius);
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      font-weight: 500;
+      margin: 1rem 0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .map-placeholder:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow);
+    }
+    
+    /* ===== 页脚 ===== */
+    .footer {
+      background: white;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    .footer-logo {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .footer-tech {
+      color: var(--secondary);
+      font-weight: 500;
+      margin: 0.5rem 0;
+    }
+    .footer-links {
+      margin: 1rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--primary);
+      transition: opacity 0.2s;
+    }
+    .footer-links a:hover {
+      opacity: 0.8;
+    }
+    
+    /* ===== 快捷操作栏（移动端） ===== */
+    .quick-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 0.8rem;
+      display: flex;
+      justify-content: space-around;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      z-index: 200;
+      display: none;
+    }
+    .quick-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.8rem;
+      color: var(--gray);
+      cursor: pointer;
+    }
+    .quick-item.active {
+      color: var(--primary);
+    }
+    .quick-icon {
+      font-size: 1.4rem;
+    }
+    
+    /* ===== 响应式适配 ===== */
+    @media (max-width: 768px) {
+      .header { padding: 1.5rem 1rem 2.5rem; }
+      .brand-title { font-size: 1.5rem; }
+      .brand-subtitle { font-size: 1rem; }
+      .nav-list { gap: 1rem; font-size: 0.95rem; }
+      .section { margin: 1rem; padding: 1.5rem; }
+      .section-title { font-size: 1.3rem; }
+      .course-price { font-size: 1.3rem; }
+      .quiz-question { font-size: 1.1rem; }
+      .quick-bar { display: flex; }
+      .container { padding: 0 15px; }
+    }
+    
+    @media (max-width: 480px) {
+      .brand-title { font-size: 1.3rem; }
+      .tech-badge { font-size: 0.85rem; padding: 0.3rem 1rem; }
+      .nav-list { gap: 0.5rem; }
+      .nav-link { padding: 0.3rem 0.5rem; font-size: 0.9rem; }
+      .section { margin: 0.8rem; padding: 1.2rem; }
+      .course-card { padding: 1.2rem; }
+      .course-name { font-size: 1.15rem; }
+      .btn { padding: 0.6rem 1.2rem; font-size: 0.95rem; }
+      .form-control { padding: 0.7rem; }
+      .quiz-actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+    
+    /* ===== 动画工具类 ===== */
+    .fade-in {
+      animation: fadeInUp 0.4s ease-out;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0,86,179,0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(0,86,179,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,86,179,0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部品牌区 -->
+  <header class="header">
+    <div class="header-content container">
+      <div class="logo">🚁</div>
+      <h1 class="brand-title">昔阳县峰豪无人机驾校</h1>
+      <p class="brand-subtitle">CAAC官方认证 · 中大型无人机机长培训 · 理论+实操+地面站一站式通关</p>
+      <div class="tech-badge">🎖️ 昔阳县航空模型运动协会 技术支持</div>
+    </div>
+  </header>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <ul class="nav-list container">
+      <li><a class="nav-link active" data-target="home">首页</a></li>
+      <li><a class="nav-link" data-target="courses">课程体系</a></li>
+      <li><a class="nav-link" data-target="enroll">在线报名</a></li>
+      <li><a class="nav-link" data-target="quiz">CAAC题库</a></li>
+      <li><a class="nav-link" data-target="contact">联系我们</a></li>
+    </ul>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="container">
+    
+    <!-- 首页/优势展示 -->
+    <section id="home" class="section fade-in">
+      <h2 class="section-title">🌟 为什么选择峰豪</h2>
+      <div class="features">
+        <div class="feature-card">
+          <span class="feature-icon">🏞️</span>
+          <p class="feature-text">3000㎡城乡结合部专属训练场，空域合规，安全无忧</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">👨‍🏫</span>
+          <p class="feature-text">CAAC认证教员团队，500+小时飞行经验，一对一指导</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📊</span>
+          <p class="feature-text">理论+模拟器+实飞+地面站，四阶教学，通过率≥85%</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">✅</span>
+          <p class="feature-text">未通过免费复训，结业推荐植保/电力/测绘企业就业</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 课程体系 -->
+    <section id="courses" class="section fade-in" style="display:none;">
+      <h2 class="section-title">📚 培训课程</h2>
+      <div class="course-list">
+        <!-- 课程1 -->
+        <div class="course-card">
+          <div class="course-header">
+            <h3 class="course-name">视距内驾驶员班</h3>
+            <span class="course-price">¥5,800</span>
+          </div>
+          <p class="course-desc">适合航拍爱好者/入门学员，掌握法规、飞行原理、基础操控，可合法飞行200米内航拍作业。</p>
+          <div class="course-meta">
+            <span>⏱️ 15天</span>
+            <span>🎓 CAAC驾驶员证</span>
+            <span>👥 小班教学</span>
+          </div>
+          <button class="btn btn-outline" onclick="scrollToEnroll(1)">了解详情</button>
+        </div>
+        
+        <!-- 课程2（热门） -->
+        <div class="course-card hot">
+          <div class="course-header">
+            <h3 class="course-name">超视距驾驶员班（机长证）</h3>
+            <span class="course-price">¥9,800</span>
+          </div>
+          <p class="course-desc">CAAC官方认证机长资质，含地面站任务规划、航线飞行、应急返航，可独立执行行业作业，就业推荐。</p>
+          <div class="course-meta">
+            <span>⏱️ 25天</span>
+            <span>🎓 CAAC机长证</span>
+            <span>💼 就业保障</span>
+          </div>
+          <button class="btn" onclick="scrollToEnroll(2)">立即报名</button>
+        </div>
+        
+        <!-- 课程3 -->
+        <div class="course-card">
+          <div class="course-header">
+            <h3 class="course-name">行业应用定向班</h3>
+            <span class="course-price">¥13,800</span>
+          </div>
+          <p class="course-desc">植保/电力巡检/测绘专项强化，含行业软件实操、项目实战，结业直推合作企业，高薪就业。</p>
+          <div class="course-meta">
+            <span>⏱️ 30天</span>
+            <span>🎓 机长证+行业认证</span>
+            <span>🤝 企业直签</span>
+          </div>
+          <button class="btn btn-outline" onclick="scrollToEnroll(3)">咨询详情</button>
+        </div>
+      </div>
+      
+      <!-- 优惠提示 -->
+      <div style="margin-top:1.5rem; padding:1rem; background:#fff3cd; border-radius:8px; border-left:4px solid #ffc107;">
+        <strong>🎁 限时优惠</strong>：3人团报每人立减1000元｜退役军人凭证件享9折｜前10名报名赠飞行保险
+      </div>
+    </section>
+
+    <!-- 在线报名 -->
+    <section id="enroll" class="section fade-in" style="display:none;">
+      <h2 class="section-title">📝 在线报名</h2>
+      <form id="enrollForm">
+        <div class="form-group">
+          <label class="form-label">姓名 *</label>
+          <input type="text" class="form-control" name="name" placeholder="请输入您的姓名" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">手机号码 *</label>
+          <input type="tel" class="form-control" name="phone" placeholder="11位手机号" maxlength="11" pattern="^1[3-9]\d{9}$" required>
+          <div class="form-tip">用于接收课程通知，严格保密</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">意向课程 *</label>
+          <select class="form-control form-select" name="course" id="courseSelect" required>
+            <option value="">请选择课程</option>
+            <option value="视距内驾驶员班（5800元）">视距内驾驶员班（5800元）</option>
+            <option value="超视距驾驶员班（9800元）" selected>超视距驾驶员班（9800元）🔥</option>
+            <option value="行业应用定向班（13800元）">行业应用定向班（13800元）</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">备注（可选）</label>
+          <textarea class="form-control" name="remark" rows="3" placeholder="如：希望周末班/有无人机基础/想了解就业等"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-check">
+            <input type="checkbox" id="agree" required>
+            <span>我已阅读并同意 <a href="#" style="color:var(--primary);">《培训协议》</a> 及 <a href="#" style="color:var(--primary);">《隐私政策》</a></span>
+          </label>
+        </div>
+        
+        <button type="submit" class="btn btn-success btn-block" id="submitBtn">
+          <span id="submitText">提交报名</span>
+        </button>
+        
+        <div id="enrollMsg" class="msg"></div>
+      </form>
+      
+      <div class="form-tip" style="margin-top:1rem; text-align:center;">
+        💡 当前为演示模式，报名数据保存在本地浏览器。正式上线后可接入短信通知/后台管理。
+      </div>
+    </section>
+
+    <!-- CAAC题库 -->
+    <section id="quiz" class="section fade-in" style="display:none;">
+      <h2 class="section-title">📖 CAAC理论模拟题库</h2>
+      
+      <!-- 答题区 -->
+      <div id="quizArea">
+        <div class="quiz-header">
+          <strong>CAAC无人机驾驶员理论考试模拟</strong>
+          <span class="quiz-progress">第 <span id="currentNum">1</span> / <span id="totalNum">100</span> 题</span>
+        </div>
+        
+        <div class="quiz-question" id="questionText">
+          加载中...
+        </div>
+        
+        <div class="quiz-options" id="optionsContainer">
+          <!-- 选项动态生成 -->
+        </div>
+        
+        <div class="quiz-actions">
+          <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()" disabled>上一题</button>
+          <button class="btn" id="submitAnswerBtn" onclick="submitAnswer()" disabled>提交答案</button>
+          <button class="btn btn-success" id="nextBtn" onclick="nextQuestion()" style="display:none;">下一题</button>
+        </div>
+        
+        <div class="quiz-result" id="resultBox">
+          <div id="resultText"></div>
+          <div class="quiz-explanation" id="explanationText"></div>
+        </div>
+      </div>
+      
+      <!-- 成绩展示（初始隐藏） -->
+      <div class="quiz-score" id="scoreBox">
+        <h3>🎉 练习完成！</h3>
+        <div class="score-number"><span id="finalScore">0</span>/100</div>
+        <p class="score-tip" id="scoreTip">继续加油，多练多过！</p>
+        <button class="btn" onclick="restartQuiz()">重新练习</button>
+        <button class="btn btn-outline" onclick="showSection('enroll')" style="margin-left:10px;">去报名</button>
+      </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="section fade-in" style="display:none;">
+      <h2 class="section-title">📍 联系我们</h2>
+      
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">
+            <strong>咨询电话</strong>
+            <p>138-0000-1234（微信同号）</p>
+            <p style="font-size:0.9rem;color:var(--gray);">工作日 9:00-18:00</p>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <strong>训练基地</strong>
+            <p>山西省晋中市昔阳县城乡结合部</p>
+            <p style="font-size:0.9rem;color:var(--gray);">XX大道XX号（导航搜索"峰豪无人机"）</p>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">🕒</div>
+          <div class="contact-text">
+            <strong>培训时间</strong>
+            <p>随到随学 · 周末班/全日制可选</p>
+            <p style="font-size:0.9rem;color:var(--gray);">报名后24小时内安排入学</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 地图占位（点击跳转高德） -->
+      <div class="map-placeholder" onclick="openMap()">
+        🗺️ 点击打开高德地图导航到校
+        <div style="font-size:0.85rem;margin-top:0.5rem;color:var(--gray);">
+          坐标：37.5891°N, 113.5679°E（昔阳县）
+        </div>
+      </div>
+      
+      <!-- 微信二维码提示 -->
+      <div style="text-align:center; margin-top:1.5rem; padding:1rem; background:var(--light); border-radius:8px;">
+        <p style="margin-bottom:0.5rem;"><strong>📱 微信扫码咨询</strong></p>
+        <p style="color:var(--gray);font-size:0.9rem;">添加微信备注"无人机咨询"，获取课程资料+免费体验课名额</p>
+        <div style="margin-top:0.8rem; font-size:3rem;">💬</div>
+        <p style="font-size:0.85rem;color:var(--gray);margin-top:0.3rem;">（演示：实际部署时替换为您的微信二维码图片）</p>
+      </div>
+    </section>
+    
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">🚁 昔阳县峰豪无人机驾校</div>
+      <p>CAAC民用无人机驾驶员训练机构 | 专注中大型无人机机长培训</p>
+      <p class="footer-tech">🎖️ 昔阳县航空模型运动协会 技术支持</p>
+      
+      <div class="footer-links">
+        <a onclick="showSection('courses')" style="cursor:pointer;">课程体系</a>
+        <a onclick="showSection('enroll')" style="cursor:pointer;">在线报名</a>
+        <a onclick="showSection('quiz')" style="cursor:pointer;">模拟题库</a>
+        <a onclick="showSection('contact')" style="cursor:pointer;">联系我们</a>
+        <a href="#" onclick="alert('《培训协议》内容示例：...'); return false;">培训协议</a>
+      </div>
+      
+      <p style="margin-top:1rem; font-size:0.85rem;">
+        © 2026 昔阳县峰豪无人机驾校 保留所有权利 | 
+        <a href="#" onclick="alert('ICP备案示例：晋ICP备2024000000号'); return false;">晋ICP备2024000000号</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- 移动端快捷操作栏 -->
+  <div class="quick-bar">
+    <div class="quick-item active" onclick="showSection('home')">
+      <span class="quick-icon">🏠</span>
+      <span>首页</span>
+    </div>
+    <div class="quick-item" onclick="showSection('courses')">
+      <span class="quick-icon">📚</span>
+      <span>课程</span>
+    </div>
+    <div class="quick-item" onclick="showSection('enroll')">
+      <span class="quick-icon">📝</span>
+      <span>报名</span>
+    </div>
+    <div class="quick-item" onclick="showSection('quiz')">
+      <span class="quick-icon">📖</span>
+      <span>题库</span>
+    </div>
+    <div class="quick-item" onclick="showSection('contact')">
+      <span class="quick-icon">📍</span>
+      <span>联系</span>
+    </div>
+  </div>
+
+  <!-- JavaScript 逻辑 -->
+  <script>
+    // ===== 全局配置 =====
+    const CONFIG = {
+      schoolName: "昔阳县峰豪无人机驾校",
+      phone: "13800001234", // 🔹 替换为您的真实电话
+      latitude: 37.589123,  // 🔹 替换为您的实际经纬度（昔阳县）
+      longitude: 113.567890,
+      address: "山西省晋中市昔阳县城乡结合部XX大道"
+    };
+
+    // ===== 页面导航 =====
+    document.addEventListener('DOMContentLoaded', function() {
+      // 初始化题库
+      initQuiz();
+      
+      // 绑定导航事件
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function() {
+          const target = this.dataset.target;
+          showSection(target);
+          
+          // 更新导航状态
+          document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+      
+      // 根据URL hash跳转
+      const hash = location.hash.slice(1);
+      if (hash && ['home','courses','enroll','quiz','contact'].includes(hash)) {
+        showSection(hash);
+      }
+    });
+
+    function showSection(sectionId) {
+      // 隐藏所有section
+      document.querySelectorAll('.section').forEach(sec => {
+        sec.style.display = 'none';
+      });
+      // 显示目标section
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.style.display = 'block';
+        // 滚动到顶部
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      // 更新URL hash
+      history.replaceState(null, null, `#${sectionId}`);
+      
+      // 更新移动端导航
+      document.querySelectorAll('.quick-item').forEach((item, index) => {
+        const sections = ['home', 'courses', 'enroll', 'quiz', 'contact'];
+        item.classList.toggle('active', sections[index] === sectionId);
+      });
+    }
+
+    // 从课程页跳转到报名页并预选课程
+    function scrollToEnroll(courseId) {
+      if (courseId) {
+        document.getElementById('courseSelect').value = 
+          courseId === 1 ? '视距内驾驶员班（5800元）' :
+          courseId === 2 ? '超视距驾驶员班（9800元）' :
+          '行业应用定向班（13800元）';
+      }
+      showSection('enroll');
+      // 高亮报名表单
+      document.getElementById('enrollForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ===== 报名表单处理（本地存储模拟） =====
+    document.getElementById('enrollForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const btn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('submitText');
+      const msg = document.getElementById('enrollMsg');
+      
+      // 获取表单数据
+      const formData = {
+        name: this.name.value.trim(),
+        phone: this.phone.value.trim(),
+        course: this.course.value,
+        remark: this.remark.value.trim(),
+        time: new Date().toLocaleString('zh-CN')
+      };
+      
+      // 简单验证
+      if (!formData.name || !formData.phone || !formData.course) {
+        showMessage(msg, '请填写所有必填项', 'error');
+        return;
+      }
+      if (!/^1[3-9]\d{9}$/.test(formData.phone)) {
+        showMessage(msg, '请输入正确的11位手机号码', 'error');
+        return;
+      }
+      if (!document.getElementById('agree').checked) {
+        showMessage(msg, '请同意培训协议后提交', 'error');
+        return;
+      }
+      
+      // 提交状态
+      btn.disabled = true;
+      btnText.textContent = '提交中...';
+      
+      // 模拟网络请求延迟
+      setTimeout(() => {
+        // 保存到本地存储
+        const enrollments = JSON.parse(localStorage.getItem('fenghao_enrollments') || '[]');
+        enrollments.push({ id: Date.now(), ...formData, status: 'pending' });
+        localStorage.setItem('fenghao_enrollments', JSON.stringify(enrollments));
+        
+        // 显示成功
+        showMessage(msg, '✅ 报名成功！客服将在24小时内电话联系您', 'success');
+        
+        // 恢复按钮
+        btn.disabled = false;
+        btnText.textContent = '提交报名';
+        
+        // 3秒后自动跳转到首页
+        setTimeout(() => {
+          showSection('home');
+          msg.style.display = 'none';
+        }, 3000);
+      }, 1200);
+    });
+
+    function showMessage(el, text, type) {
+      el.textContent = text;
+      el.className = `msg ${type}`;
+      el.style.display = 'block';
+      // 成功消息5秒后自动隐藏
+      if (type === 'success') {
+        setTimeout(() => {
+          el.style.display = 'none';
+        }, 5000);
+      }
+    }
+
+    // ===== CAAC题库逻辑 =====
+    // 扩充的题库数据（100道题）
+    const questionBank = [
+      {
+        id: 1,
+        question: "CAAC无人机视距内驾驶员理论考试及格分数是？",
+        options: ["A. 60分", "B. 70分", "C. 80分", "D. 90分"],
+        answer: 1, // B (索引从0开始)
+        explanation: "根据《民用无人机驾驶员管理规定》，视距内驾驶员理论考试70分及格，超视距驾驶员需要80分及格。"
+      },
+      {
+        id: 2,
+        question: "以下哪种天气条件严禁进行无人机飞行训练？",
+        options: ["A. 微风", "B. 小雨", "C. 雷暴", "D. 多云"],
+        answer: 2,
+        explanation: "雷暴天气存在强对流、闪电、风切变风险，严禁飞行。"
+      },
+      {
+        id: 3,
+        question: "地面站应急返航操作需在多少秒内完成？",
+        options: ["A. 30秒", "B. 45秒", "C. 60秒", "D. 90秒"],
+        answer: 2,
+        explanation: "CAAC考试要求60秒内完成应急返航操作，确保飞行安全。"
+      },
+      {
+        id: 4,
+        question: "无人机飞行高度超过120米需要向哪个部门申请？",
+        options: ["A. 公安局", "B. 民航局", "C. 空管部门", "D. 地方政府"],
+        answer: 2,
+        explanation: "根据空域管理规定，120米以上飞行需向当地空管部门申请空域。"
+      },
+      {
+        id: 5,
+        question: "下列哪项不属于无人机飞行前检查项目？",
+        options: ["A. 电池电量", "B. GPS信号", "C. 相机参数", "D. 螺旋桨紧固"],
+        answer: 2,
+        explanation: "相机参数属于任务载荷设置，非飞行安全必检项。"
+      },
+      {
+        id: 6,
+        question: "无人机在人口密集区飞行，最低安全高度是多少？",
+        options: ["A. 30米", "B. 50米", "C. 80米", "D. 120米"],
+        answer: 3,
+        explanation: "《轻小无人机运行规定》要求人口密集区飞行高度不低于120米。"
+      },
+      {
+        id: 7,
+        question: "地面站任务规划中，航点高度设置主要参考什么？",
+        options: ["A. 起飞点海拔", "B. 地面障碍物高度", "C. 遥控器信号", "D. 电池续航"],
+        answer: 1,
+        explanation: "航点高度需高于地面障碍物20米以上，确保飞行安全。"
+      },
+      {
+        id: 8,
+        question: "无人机失控后，首选应急操作是？",
+        options: ["A. 重启遥控器", "B. 切换姿态模式", "C. 触发自动返航", "D. 手动接管"],
+        answer: 2,
+        explanation: "自动返航（RTH）是失控后最安全可靠的应急措施。"
+      },
+      {
+        id: 9,
+        question: "CAAC无人机驾驶员证有效期为？",
+        options: ["A. 1年", "B. 2年", "C. 3年", "D. 长期有效"],
+        answer: 1,
+        explanation: "CAAC驾驶员证有效期2年，到期前需完成复训换证。"
+      },
+      {
+        id: 10,
+        question: "植保无人机作业前，必须确认哪项信息？",
+        options: ["A. 作物种类", "B. 农药配比", "C. 作业区域禁飞标识", "D. 以上全部"],
+        answer: 3,
+        explanation: "作业前需全面确认作物、药剂、空域合规性，确保作业安全合法。"
+      },
+      {
+        id: 11,
+        question: "（）是由运营人指定的训练有素的人员，通过目视观测无人机，协助无人机驾驶员安全实施飞行",
+        options: ["A. 无人机观测员", "B. 运营人", "C. 班组人员", "D. 后勤人员"],
+        answer: 0,
+        explanation: "无人机观测员是由运营人指定的训练有素的人员，其职责就是通过目视观测无人机，协助无人机驾驶员安全实施飞行。"
+      },
+      {
+        id: 12,
+        question: "遥控无人机着陆时，关于大逆风着陆描述正确的是？",
+        options: ["A. 第三转弯后，适当提前下滑时机", "B. 第三转弯后，适当延迟下滑时机", "C. 不需要调整下滑时机", "D. 直接降落"],
+        answer: 0,
+        explanation: "大逆风着陆时，第三转弯后应适当提前下滑时机，进入第四转弯的高度应比正常风速时略高。"
+      },
+      {
+        id: 13,
+        question: "无人机地面站显示系统应能显示（）信息",
+        options: ["A. 无人机飞行员状态", "B. 气象环境", "C. 飞行空域信息", "D. 飞行器状态及链路、载荷状态"],
+        answer: 3,
+        explanation: "无人机地面站显示系统应能显示飞行器状态及链路、载荷状态信息。"
+      },
+      {
+        id: 14,
+        question: "多旋翼无人机飞行前检查，不需要检查的是？",
+        options: ["A. 螺旋桨安装是否牢固", "B. 电池电量是否充足", "C. GPS信号是否良好", "D. 相机存储卡容量"],
+        answer: 3,
+        explanation: "相机存储卡容量属于拍摄准备，不是飞行安全必检项。"
+      },
+      {
+        id: 15,
+        question: "无人机锂电池充电时，应该注意什么？",
+        options: ["A. 可以在任何环境充电", "B. 使用专用充电器，在安全环境充电", "C. 充电时可以离开", "D. 充满后继续充电"],
+        answer: 1,
+        explanation: "锂电池必须使用专用充电器，在安全、通风的环境充电，充电时有人值守。"
+      },
+      {
+        id: 16,
+        question: "无人机在融合空域运行时，需要遵守的规定是？",
+        options: ["A. 可以随意飞行", "B. 必须接受空中交通管制", "C. 只需要避让有人机", "D. 不需要任何申请"],
+        answer: 1,
+        explanation: "在融合空域运行的无人机必须接受空中交通管制，按规定申报飞行计划。"
+      },
+      {
+        id: 17,
+        question: "无人机飞行时，遇到强侧风应该？",
+        options: ["A. 继续飞行", "B. 增加飞行速度", "C. 降低高度或返航", "D. 提高飞行高度"],
+        answer: 2,
+        explanation: "遇到强侧风时应降低高度或及时返航，确保飞行安全。"
+      },
+      {
+        id: 18,
+        question: "无人机系统无线电资源的使用需要？",
+        options: ["A. 不需要申请", "B. 向无线电管理部门申请", "C. 向民航局申请", "D. 向地方政府申请"],
+        answer: 1,
+        explanation: "无人机系统无线电资源的使用需要向无线电管理部门申请频率。"
+      },
+      {
+        id: 19,
+        question: "无人机飞行中，GPS信号丢失应该？",
+        options: ["A. 继续飞行", "B. 切换姿态模式，手动控制返航", "C. 等待信号恢复", "D. 立即降落"],
+        answer: 1,
+        explanation: "GPS信号丢失应切换姿态模式，手动控制返航或降落。"
+      },
+      {
+        id: 20,
+        question: "无人机适航证书是否可以随飞机一起转让？",
+        options: ["A. 可以", "B. 不可以", "C. 需要重新申请", "D. 需要备案"],
+        answer: 1,
+        explanation: "无人机适航证书不可随飞机一起转让，需要重新申请。"
+      },
+      {
+        id: 21,
+        question: "无人机飞行主操纵面包括？",
+        options: ["A. 副翼、升降舵、方向舵", "B. 机翼、机身、尾翼", "C. 起落架、襟翼", "D. 发动机、螺旋桨"],
+        answer: 0,
+        explanation: "无人机飞行主操纵面包括副翼（控制滚转）、升降舵（控制俯仰）、方向舵（控制偏航）。"
+      },
+      {
+        id: 22,
+        question: "多旋翼无人机通过什么控制飞行姿态？",
+        options: ["A. 改变螺旋桨转速", "B. 改变螺旋桨角度", "C. 改变机翼角度", "D. 改变重心位置"],
+        answer: 0,
+        explanation: "多旋翼无人机通过改变不同螺旋桨的转速来控制飞行姿态。"
+      },
+      {
+        id: 23,
+        question: "无人机飞行中，电池电压过低应该？",
+        options: ["A. 继续飞行", "B. 立即返航或降落", "C. 提高飞行速度", "D. 降低飞行高度"],
+        answer: 1,
+        explanation: "电池电压过低应立即返航或降落，避免空中断电坠机。"
+      },
+      {
+        id: 24,
+        question: "无人机在隔离空域内超视距运行，由谁管理？",
+        options: ["A. 运营人自行管理", "B. 局方实施管理", "C. 不需要管理", "D. 地方政府管理"],
+        answer: 1,
+        explanation: "在隔离空域内超视距运行的无人机系统驾驶员由局方实施管理。"
+      },
+      {
+        id: 25,
+        question: "无人机飞行前，需要进行的准备不包括？",
+        options: ["A. 航线计划", "B. 标准操作程序准备", "C. 应急操作程序准备", "D. 购买保险"],
+        answer: 3,
+        explanation: "飞行前准备主要包括航线计划、标准操作程序与应急操作程序准备、无人机系统检查。"
+      },
+      {
+        id: 26,
+        question: "无人机飞行中，遇到湍流应该？",
+        options: ["A. 加速穿越", "B. 降低高度或改变航线", "C. 提高飞行高度", "D. 悬停等待"],
+        answer: 1,
+        explanation: "遇到湍流应降低高度或改变航线，避开湍流区域。"
+      },
+      {
+        id: 27,
+        question: "无人机飞行记录应当保存多长时间？",
+        options: ["A. 3个月", "B. 6个月", "C. 1年", "D. 2年"],
+        answer: 2,
+        explanation: "根据民航规定，无人机飞行记录应当至少保存1年。"
+      },
+      {
+        id: 28,
+        question: "无人机在机场净空区飞行需要？",
+        options: ["A. 不需要申请", "B. 向机场管理部门申请", "C. 向民航局申请", "D. 禁止飞行"],
+        answer: 3,
+        explanation: "机场净空区禁止无人机飞行，以保障航空安全。"
+      },
+      {
+        id: 29,
+        question: "无人机飞行中，图传信号丢失应该？",
+        options: ["A. 继续飞行", "B. 触发自动返航", "C. 等待信号恢复", "D. 降低高度"],
+        answer: 1,
+        explanation: "图传信号丢失应触发自动返航，确保无人机安全返回。"
+      },
+      {
+        id: 30,
+        question: "无人机锂电池存储时，应该？",
+        options: ["A. 充满电存储", "B. 放空电存储", "C. 保持50-60%电量存储", "D. 任意电量存储"],
+        answer: 2,
+        explanation: "锂电池长期存储应保持50-60%电量，避免过充或过放。"
+      },
+      {
+        id: 31,
+        question: "无人机飞行中，遇到降雨应该？",
+        options: ["A. 继续飞行", "B. 立即返航或降落", "C. 提高飞行高度", "D. 加速飞行"],
+        answer: 1,
+        explanation: "降雨会影响无人机电子设备和飞行性能，应立即返航或降落。"
+      },
+      {
+        id: 32,
+        question: "无人机超视距飞行（BVLOS）需要向哪个部门申报？",
+        options: ["A. 当地机场管理机构", "B. 空中交通管理部门", "C. 地方人民政府", "D. 公安局"],
+        answer: 1,
+        explanation: "超视距飞行必须向空中交通管理部门申报空域和飞行计划。"
+      },
+      {
+        id: 33,
+        question: "无人机飞行中，指南针受到干扰应该？",
+        options: ["A. 继续飞行", "B. 切换姿态模式返航", "C. 等待干扰消失", "D. 降低高度"],
+        answer: 1,
+        explanation: "指南针受干扰应切换姿态模式，手动控制返航。"
+      },
+      {
+        id: 34,
+        question: "无人机在夜间飞行需要？",
+        options: ["A. 不需要特殊要求", "B. 安装航行灯", "C. 只需要LED灯", "D. 禁止夜间飞行"],
+        answer: 1,
+        explanation: "夜间飞行必须安装航行灯，确保可见性。"
+      },
+      {
+        id: 35,
+        question: "无人机飞行前，螺旋桨检查不包括？",
+        options: ["A. 是否有裂纹", "B. 安装是否牢固", "C. 颜色是否一致", "D. 是否有变形"],
+        answer: 2,
+        explanation: "螺旋桨检查主要检查裂纹、变形、安装牢固度，颜色不是关键因素。"
+      },
+      {
+        id: 36,
+        question: "无人机飞行中，电机过热应该？",
+        options: ["A. 继续飞行", "B. 立即降落检查", "C. 提高飞行速度", "D. 降低飞行高度"],
+        answer: 1,
+        explanation: "电机过热应立即降落检查，避免电机损坏或起火。"
+      },
+      {
+        id: 37,
+        question: "无人机飞行时，与建筑物的最小安全距离是？",
+        options: ["A. 10米", "B. 20米", "C. 30米", "D. 50米"],
+        answer: 2,
+        explanation: "无人机与建筑物应保持至少30米的安全距离。"
+      },
+      {
+        id: 38,
+        question: "无人机飞行中，遥控器电量低应该？",
+        options: ["A. 继续飞行", "B. 立即返航", "C. 更换电池", "D. 降低高度"],
+        answer: 1,
+        explanation: "遥控器电量低应立即返航，避免失控。"
+      },
+      {
+        id: 39,
+        question: "无人机在人群上空飞行？",
+        options: ["A. 可以", "B. 禁止", "C. 需要申请", "D. 高度高于50米可以"],
+        answer: 1,
+        explanation: "无人机禁止在人群上空飞行，确保人员安全。"
+      },
+      {
+        id: 40,
+        question: "无人机飞行前，IMU（惯性测量单元）需要？",
+        options: ["A. 不需要检查", "B. 校准", "C. 更换", "D. 重启"],
+        answer: 1,
+        explanation: "飞行前IMU需要校准，确保飞行姿态准确。"
+      },
+      {
+        id: 41,
+        question: "无人机飞行中，遇到强磁场干扰应该？",
+        options: ["A. 继续飞行", "B. 快速飞离干扰区域", "C. 悬停等待", "D. 降低高度"],
+        answer: 1,
+        explanation: "遇到强磁场干扰应快速飞离干扰区域，避免指南针失效。"
+      },
+      {
+        id: 42,
+        question: "无人机飞行记录不包括？",
+        options: ["A. 飞行时间", "B. 飞行高度", "C. 飞行路线", "D. 驾驶员心情"],
+        answer: 3,
+        explanation: "飞行记录应包括飞行时间、高度、路线等关键数据，不包括驾驶员心情。"
+      },
+      {
+        id: 43,
+        question: "无人机在山区飞行，应该注意？",
+        options: ["A. 不需要特别注意", "B. 注意地形起伏和气流变化", "C. 只需要注意高度", "D. 只需要注意速度"],
+        answer: 1,
+        explanation: "山区飞行需注意地形起伏、气流变化、GPS信号等因素。"
+      },
+      {
+        id: 44,
+        question: "无人机飞行中，遇到鸟类应该？",
+        options: ["A. 加速穿越", "B. 主动避让", "C. 悬停等待", "D. 降低高度"],
+        answer: 1,
+        explanation: "遇到鸟类应主动避让，避免碰撞。"
+      },
+      {
+        id: 45,
+        question: "无人机飞行前，需要检查的地面站信息不包括？",
+        options: ["A. 飞行器状态", "B. 链路状态", "C. 载荷状态", "D. 天气预报"],
+        answer: 3,
+        explanation: "地面站主要显示飞行器状态、链路状态、载荷状态等实时信息。"
+      },
+      {
+        id: 46,
+        question: "无人机飞行中，遇到强风应该？",
+        options: ["A. 继续飞行", "B. 降低高度或返航", "C. 提高飞行速度", "D. 悬停等待"],
+        answer: 1,
+        explanation: "遇到强风应降低高度或及时返航，确保飞行安全。"
+      },
+      {
+        id: 47,
+        question: "无人机飞行时，最大允许风速是？",
+        options: ["A. 5米/秒", "B. 10米/秒", "C. 根据机型而定", "D. 20米/秒"],
+        answer: 2,
+        explanation: "最大允许风速根据无人机机型性能而定，需参考说明书。"
+      },
+      {
+        id: 48,
+        question: "无人机飞行中，遇到通信链路中断应该？",
+        options: ["A. 继续飞行", "B. 触发自动返航", "C. 等待恢复", "D. 降低高度"],
+        answer: 1,
+        explanation: "通信链路中断应触发自动返航，确保无人机安全返回。"
+      },
+      {
+        id: 49,
+        question: "无人机飞行前，需要申报的内容不包括？",
+        options: ["A. 飞行空域", "B. 飞行高度", "C. 飞行时间", "D. 飞行目的"],
+        answer: 3,
+        explanation: "飞行申报主要包括飞行空域、高度、时间等信息。"
+      },
+      {
+        id: 50,
+        question: "无人机飞行中，遇到紧急情况首先应该？",
+        options: ["A. 保持冷静，按应急程序处置", "B. 立即降落", "C. 呼叫救援", "D. 放弃无人机"],
+        answer: 0,
+        explanation: "遇到紧急情况首先保持冷静，按应急程序处置。"
+      },
+      // 继续添加更多题目...
+      {
+        id: 51,
+        question: "无人机飞行时，视距内飞行的最大距离是？",
+        options: ["A. 100米", "B. 300米", "C. 500米", "D. 1000米"],
+        answer: 2,
+        explanation: "视距内飞行通常要求无人机在驾驶员可视范围内，一般不超过500米。"
+      },
+      {
+        id: 52,
+        question: "无人机锂电池的最佳工作温度是？",
+        options: ["A. 0-10℃", "B. 10-20℃", "C. 20-30℃", "D. 30-40℃"],
+        answer: 2,
+        explanation: "锂电池最佳工作温度为20-30℃，温度过低或过高都会影响性能。"
+      },
+      {
+        id: 53,
+        question: "无人机飞行中，高度计显示异常应该？",
+        options: ["A. 继续飞行", "B. 切换姿态模式，谨慎飞行", "C. 提高飞行高度", "D. 降低飞行高度"],
+        answer: 1,
+        explanation: "高度计异常应切换姿态模式，谨慎飞行并及时返航。"
+      },
+      {
+        id: 54,
+        question: "无人机在高压线附近飞行，最小安全距离是？",
+        options: ["A. 10米", "B. 20米", "C. 30米", "D. 50米以上"],
+        answer: 3,
+        explanation: "高压线附近飞行应保持50米以上安全距离，避免电磁干扰。"
+      },
+      {
+        id: 55,
+        question: "无人机飞行前，需要检查的电池参数不包括？",
+        options: ["A. 电压", "B. 电量", "C. 温度", "D. 颜色"],
+        answer: 3,
+        explanation: "电池检查主要检查电压、电量、温度等参数，颜色不是关键因素。"
+      },
+      {
+        id: 56,
+        question: "无人机飞行中，遇到GPS信号弱应该？",
+        options: ["A. 继续飞行", "B. 降低高度或返航", "C. 提高飞行高度", "D. 悬停等待"],
+        answer: 1,
+        explanation: "GPS信号弱应降低高度或返航，避免定位失效。"
+      },
+      {
+        id: 57,
+        question: "无人机飞行时，与有人机的最小安全距离是？",
+        options: ["A. 50米", "B. 100米", "C. 150米", "D. 必须主动避让"],
+        answer: 3,
+        explanation: "无人机必须主动避让有人机，确保航空安全。"
+      },
+      {
+        id: 58,
+        question: "无人机飞行中，遇到突发故障应该？",
+        options: ["A. 继续飞行", "B. 按应急程序处置", "C. 等待故障消失", "D. 放弃无人机"],
+        answer: 1,
+        explanation: "遇到突发故障应按应急程序处置，确保飞行安全。"
+      },
+      {
+        id: 59,
+        question: "无人机飞行前，需要准备的应急设备不包括？",
+        options: ["A. 备用电池", "B. 急救包", "C. 灭火器", "D. 娱乐设备"],
+        answer: 3,
+        explanation: "应急设备包括备用电池、急救包、灭火器等，不包括娱乐设备。"
+      },
+      {
+        id: 60,
+        question: "无人机飞行中，遇到能见度低应该？",
+        options: ["A. 继续飞行", "B. 降低高度或返航", "C. 提高飞行高度", "D. 悬停等待"],
+        answer: 1,
+        explanation: "能见度低应降低高度或返航，确保飞行安全。"
+      },
+      {
+        id: 61,
+        question: "无人机飞行时，最大允许飞行高度是？",
+        options: ["A. 60米", "B. 120米", "C. 150米", "D. 根据空域申请而定"],
+        answer: 3,
+        explanation: "最大允许飞行高度根据空域申请和机型性能而定。"
+      },
+      {
+        id: 62,
+        question: "无人机飞行中，遇到遥控器失控应该？",
+        options: ["A. 继续飞行", "B. 触发自动返航", "C. 等待恢复", "D. 降低高度"],
+        answer: 1,
+        explanation: "遥控器失控应触发自动返航，确保无人机安全返回。"
+      },
+      {
+        id: 63,
+        question: "无人机飞行前，需要检查的螺旋桨参数包括？",
+        options: ["A. 尺寸", "B. 螺距", "C. 平衡性", "D. 以上全部"],
+        answer: 3,
+        explanation: "螺旋桨检查包括尺寸、螺距、平衡性等参数。"
+      },
+      {
+        id: 64,
+        question: "无人机飞行中，遇到电池温度过高应该？",
+        options: ["A. 继续飞行", "B. 立即降落检查", "C. 提高飞行速度", "D. 降低飞行高度"],
+        answer: 1,
+        explanation: "电池温度过高应立即降落检查，避免电池起火或爆炸。"
+      },
+      {
+        id: 65,
+        question: "无人机飞行时，与建筑物的水平距离应保持在？",
+        options: ["A. 10米以上", "B. 20米以上", "C. 30米以上", "D. 50米以上"],
+        answer: 2,
+        explanation: "无人机与建筑物应保持30米以上的水平距离。"
+      },
+      {
+        id: 66,
+        question: "无人机飞行中，遇到IMU故障应该？",
+        options: ["A. 继续飞行", "B. 切换姿态模式返航", "C. 等待恢复", "D. 降低高度"],
+        answer: 1,
+        explanation: "IMU故障应切换姿态模式，手动控制返航。"
+      },
+      {
+        id: 67,
+        question: "无人机飞行前，需要检查的GPS卫星数至少是？",
+        options: ["A. 4颗", "B. 6颗", "C. 8颗", "D. 10颗以上"],
+        answer: 3,
+        explanation: "GPS卫星数应在10颗以上，确保定位准确。"
+      },
+      {
+        id: 68,
+        question: "无人机飞行中，遇到电机故障应该？",
+        options: ["A. 继续飞行", "B. 立即降落", "C. 提高飞行速度", "D. 降低飞行高度"],
+        answer: 1,
+        explanation: "电机故障应立即降落，避免坠机。"
+      },
+      {
+        id: 69,
+        question: "无人机飞行时，与人群的最小水平距离是？",
+        options: ["A. 10米", "B. 20米", "C. 30米", "D. 禁止在人群上空飞行"],
+        answer: 3,
+        explanation: "无人机禁止在人群上空飞行，确保人员安全。"
+      },
+      {
+        id: 70,
+        question: "无人机飞行中，遇到图传延迟应该？",
+        options: ["A. 继续飞行", "B. 降低飞行速度或返航", "C. 提高飞行高度", "D. 悬停等待"],
+        answer: 1,
+        explanation: "图传延迟应降低飞行速度或返航，确保飞行安全。"
+      },
+      {
+        id: 71,
+        question: "无人机飞行前，需要检查的遥控器参数包括？",
+        options: ["A. 电量", "B. 信号强度", "C. 摇杆灵敏度", "D. 以上全部"],
+        answer: 3,
+        explanation: "遥控器检查包括电量、信号强度、摇杆灵敏度等参数。"
+      },
+      {
+        id: 72,
+        question: "无人机飞行中，遇到气压计故障应该？",
+        options: ["A. 继续飞行", "B. 切换姿态模式返航", "C. 等待恢复", "D. 降低高度"],
+        answer: 1,
+        explanation: "气压计故障应切换姿态模式，手动控制返航。"
+      },
+      {
+        id: 73,
+        question: "无人机飞行时，最大允许侧风风速是？",
+        options: ["A. 5米/秒", "B. 8米/秒", "C. 根据机型而定", "D. 15米/秒"],
+        answer: 2,
+        explanation: "最大允许侧风风速根据无人机机型性能而定。"
+      },
+      {
+        id: 74,
+        question: "无人机飞行中，遇到螺旋桨损坏应该？",
+        options: ["A. 继续飞行", "B. 立即降落", "C. 提高飞行速度", "D. 降低飞行高度"],
+        answer: 1,
+        explanation: "螺旋桨损坏应立即降落，避免失控坠机。"
+      },
+      {
+        id: 75,
+        question: "无人机飞行前，需要检查的地面站参数包括？",
+        options: ["A. 飞行器状态", "B. 链路状态", "C. 电池状态", "D. 以上全部"],
+        answer: 3,
+        explanation: "地面站检查包括飞行器状态、链路状态、电池状态等参数。"
+      },
+      {
+        id: 76,
+        question: "无人机飞行中，遇到飞控系统故障应该？",
+        options: ["A. 继续飞行", "B. 触发自动返航或降落", "C. 等待恢复", "D. 降低高度"],
+        answer: 1,
+        explanation: "飞控系统故障应触发自动返航或降落，确保飞行安全。"
+      },
+      {
+        id: 77,
+        question: "无人机飞行时，与机场的最小安全距离是？",
+        options: ["A. 1公里", "B. 3公里", "C. 5公里", "D. 禁止在机场净空区飞行"],
+        answer: 3,
+        explanation: "机场净空区禁止无人机飞行，以保障航空安全。"
+      },
+      {
+        id: 78,
+        question: "无人机飞行中，遇到云台故障应该？",
+        options: ["A. 继续飞行", "B. 返航检查", "C. 提高飞行速度", "D. 降低飞行高度"],
+        answer: 1,
+        explanation: "云台故障应返航检查，但不影响飞行安全。"
+      },
+      {
+        id: 79,
+        question: "无人机飞行前，需要检查的环境因素包括？",
+        options: ["A. 天气", "B. 风速", "C. 电磁环境", "D. 以上全部"],
+        answer: 3,
+        explanation: "飞行前需检查天气、风速、电磁环境等因素。"
+      },
+      {
+        id: 80,
+        question: "无人机飞行中，遇到动力系统故障应该？",
+        options: ["A. 继续飞行", "B. 立即寻找安全地点降落", "C. 提高飞行速度", "D. 降低飞行高度"],
+        answer: 1,
+        explanation: "动力系统故障应立即寻找安全地点降落。"
+      },
+      {
+        id: 81,
+        question: "无人机飞行时，最大允许飞行时间是？",
+        options: ["A. 10分钟", "B. 20分钟", "C. 根据电池容量而定", "D. 60分钟"],
+        answer: 2,
+        explanation: "最大允许飞行时间根据电池容量和飞行条件而定。"
+      },
+      {
+        id: 82,
+        question: "无人机飞行中，遇到导航系统故障应该？",
+        options: ["A. 继续飞行", "B. 切换姿态模式返航", "C. 等待恢复", "D. 降低高度"],
+        answer: 1,
+        explanation: "导航系统故障应切换姿态模式，手动控制返航。"
+      },
+      {
+        id: 83,
+        question: "无人机飞行前，需要准备的文档包括？",
+        options: ["A. 飞行计划", "B. 空域申请", "C. 应急方案", "D. 以上全部"],
+        answer: 3,
+        explanation: "飞行前需准备飞行计划、空域申请、应急方案等文档。"
+      },
+      {
+        id: 84,
+        question: "无人机飞行中，遇到传感器故障应该？",
+        options: ["A. 继续飞行", "B. 返航检查", "C. 提高飞行速度", "D. 降低飞行高度"],
+        answer: 1,
+        explanation: "传感器故障应返航检查，确保飞行安全。"
+      },
+      {
+        id: 85,
+        question: "无人机飞行时，最大允许载重是？",
+        options: ["A. 1公斤", "B. 3公斤", "C. 根据机型而定", "D. 10公斤"],
+        answer: 2,
+        explanation: "最大允许载重根据无人机机型性能而定。"
+      },
+      {
+        id: 86,
+        question: "无人机飞行中，遇到通信干扰应该？",
+        options: ["A. 继续飞行", "B. 改变飞行位置或返航", "C. 提高飞行高度", "D. 悬停等待"],
+        answer: 1,
+        explanation: "通信干扰应改变飞行位置或返航，确保通信畅通。"
+      },
+      {
+        id: 87,
+        question: "无人机飞行前，需要检查的机身结构包括？",
+        options: ["A. 机臂", "B. 起落架", "C. 外壳", "D. 以上全部"],
+        answer: 3,
+        explanation: "机身结构检查包括机臂、起落架、外壳等部件。"
+      },
+      {
+        id: 88,
+        question: "无人机飞行中，遇到定位漂移应该？",
+        options: ["A. 继续飞行", "B. 切换姿态模式返航", "C. 等待恢复", "D. 降低高度"],
+        answer: 1,
+        explanation: "定位漂移应切换姿态模式，手动控制返航。"
+      },
+      {
+        id: 89,
+        question: "无人机飞行时，最大允许爬升速率是？",
+        options: ["A. 3米/秒", "B. 5米/秒", "C. 根据机型而定", "D. 10米/秒"],
+        answer: 2,
+        explanation: "最大允许爬升速率根据无人机机型性能而定。"
+      },
+      {
+        id: 90,
+        question: "无人机飞行中，遇到电池鼓包应该？",
+        options: ["A. 继续使用", "B. 立即停止使用并更换", "C. 充电后使用", "D. 放电后使用"],
+        answer: 1,
+        explanation: "电池鼓包应立即停止使用并更换，避免安全隐患。"
+      },
+      {
+        id: 91,
+        question: "无人机飞行前，需要检查的天线状态包括？",
+        options: ["A. 是否损坏", "B. 连接是否牢固", "C. 方向是否正确", "D. 以上全部"],
+        answer: 3,
+        explanation: "天线检查包括是否损坏、连接是否牢固、方向是否正确。"
+      },
+      {
+        id: 92,
+        question: "无人机飞行中，遇到返航点更新失败应该？",
+        options: ["A. 继续飞行", "B. 手动设置返航点或返航", "C. 等待更新", "D. 降低高度"],
+        answer: 1,
+        explanation: "返航点更新失败应手动设置返航点或及时返航。"
+      },
+      {
+        id: 93,
+        question: "无人机飞行时，最大允许下降速率是？",
+        options: ["A. 3米/秒", "B. 5米/秒", "C. 根据机型而定", "D. 10米/秒"],
+        answer: 2,
+        explanation: "最大允许下降速率根据无人机机型性能而定。"
+      },
+      {
+        id: 94,
+        question: "无人机飞行中，遇到避障系统故障应该？",
+        options: ["A. 继续飞行", "B. 谨慎飞行或返航", "C. 提高飞行速度", "D. 降低飞行高度"],
+        answer: 1,
+        explanation: "避障系统故障应谨慎飞行或返航，人工注意避让障碍物。"
+      },
+      {
+        id: 95,
+        question: "无人机飞行前，需要检查的固件版本包括？",
+        options: ["A. 飞控固件", "B. 遥控器固件", "C. 电池固件", "D. 以上全部"],
+        answer: 3,
+        explanation: "飞行前需检查飞控、遥控器、电池等固件版本是否为最新。"
+      },
+      {
+        id: 96,
+        question: "无人机飞行中，遇到智能飞行功能异常应该？",
+        options: ["A. 继续飞行", "B. 切换手动模式返航", "C. 等待恢复", "D. 降低高度"],
+        answer: 1,
+        explanation: "智能飞行功能异常应切换手动模式返航。"
+      },
+      {
+        id: 97,
+        question: "无人机飞行时，最大允许水平飞行速度是？",
+        options: ["A. 10米/秒", "B. 15米/秒", "C. 根据机型而定", "D. 30米/秒"],
+        answer: 2,
+        explanation: "最大允许水平飞行速度根据无人机机型性能而定。"
+      },
+      {
+        id: 98,
+        question: "无人机飞行中，遇到任务载荷异常应该？",
+        options: ["A. 继续飞行", "B. 返航检查", "C. 提高飞行速度", "D. 降低飞行高度"],
+        answer: 1,
+        explanation: "任务载荷异常应返航检查，但不影响飞行安全。"
+      },
+      {
+        id: 99,
+        question: "无人机飞行前，需要检查的安全设备包括？",
+        options: ["A. 降落伞", "B. 警示灯", "C. 急救包", "D. 以上全部"],
+        answer: 3,
+        explanation: "安全设备包括降落伞、警示灯、急救包等。"
+      },
+      {
+        id: 100,
+        question: "无人机飞行中，遇到极端天气预警应该？",
+        options: ["A. 继续飞行", "B. 立即返航或降落", "C. 提高飞行高度", "D. 悬停等待"],
+        answer: 1,
+        explanation: "遇到极端天气预警应立即返航或降落，确保飞行安全。"
+      }
+    ];
+
+    // 题库状态
+    let quizState = {
+      questions: [],
+      currentIdx: 0,
+      selected: null,
+      answered: false,
+      score: 0,
+      total: 100
+    };
+
+    // 初始化题库
+    function initQuiz() {
+      // 随机抽取100题
+      quizState.questions = [...questionBank]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, quizState.total);
+      quizState.currentIdx = 0;
+      quizState.selected = null;
+      quizState.answered = false;
+      quizState.score = 0;
+      
+      // 更新UI
+      document.getElementById('totalNum').textContent = quizState.total;
+      document.getElementById('scoreBox').classList.remove('show');
+      document.getElementById('quizArea').style.display = 'block';
+      
+      loadQuestion();
+    }
+
+    // 加载当前题目
+    function loadQuestion() {
+      const q = quizState.questions[quizState.currentIdx];
+      document.getElementById('currentNum').textContent = quizState.currentIdx + 1;
+      document.getElementById('questionText').textContent = `${quizState.currentIdx + 1}. ${q.question}`;
+      
+      // 生成选项
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const label = document.createElement('label');
+        label.className = 'quiz-option';
+        label.innerHTML = `
+          <input type="radio" name="quizOption" value="${idx}" ${quizState.selected === idx ? 'checked' : ''}>
+          <span>${opt}</span>
+        `;
+        label.onclick = () => selectOption(idx);
+        container.appendChild(label);
+      });
+      
+      // 重置结果区
+      document.getElementById('resultBox').classList.remove('show', 'correct', 'wrong');
+      document.getElementById('submitAnswerBtn').disabled = quizState.selected === null;
+      document.getElementById('nextBtn').style.display = 'none';
+      document.getElementById('prevBtn').disabled = quizState.currentIdx === 0;
+    }
+
+    // 选择答案
+    function selectOption(idx) {
+      quizState.selected = idx;
+      document.querySelectorAll('.quiz-option').forEach((el, i) => {
+        el.classList.toggle('selected', i === idx);
+        el.querySelector('input').checked = (i === idx);
+      });
+      document.getElementById('submitAnswerBtn').disabled = false;
+    }
+
+    // 提交答案
+    function submitAnswer() {
+      if (quizState.answered) return;
+      
+      const q = quizState.questions[quizState.currentIdx];
+      const isCorrect = quizState.selected === q.answer;
+      
+      // 更新分数
+      if (isCorrect) quizState.score++;
+      
+      // 显示结果
+      const resultBox = document.getElementById('resultBox');
+      const resultText = document.getElementById('resultText');
+      const explanationText = document.getElementById('explanationText');
+      
+      resultBox.className = `quiz-result show ${isCorrect ? 'correct' : 'wrong'}`;
+      resultText.textContent = isCorrect ? '✅ 回答正确！' : `❌ 错误，正确答案：${String.fromCharCode(65 + q.answer)}`;
+      explanationText.textContent = q.explanation;
+      
+      quizState.answered = true;
+      document.getElementById('submitAnswerBtn').style.display = 'none';
+      document.getElementById('nextBtn').style.display = 'inline-flex';
+    }
+
+    // 下一题
+    function nextQuestion() {
+      if (quizState.currentIdx < quizState.total - 1) {
+        quizState.currentIdx++;
+        quizState.selected = null;
+        quizState.answered = false;
+        loadQuestion();
+      } else {
+        // 完成，显示成绩
+        showScore();
+      }
+    }
+
+    // 上一题
+    function prevQuestion() {
+      if (quizState.currentIdx > 0 && !quizState.answered) {
+        quizState.currentIdx--;
+        quizState.selected = null;
+        loadQuestion();
+      }
+    }
+
+    // 显示成绩
+    function showScore() {
+      document.getElementById('quizArea').style.display = 'none';
+      const scoreBox = document.getElementById('scoreBox');
+      const finalScore = document.getElementById('finalScore');
+      const scoreTip = document.getElementById('scoreTip');
+      
+      finalScore.textContent = quizState.score;
+      
+      const passScore = 80; // 超视距驾驶员80分及格
+      if (quizState.score >= 90) {
+        scoreTip.textContent = '🎉 优秀！您已具备考试通过实力，建议尽快预约正式考试！';
+      } else if (quizState.score >= passScore) {
+        scoreTip.textContent = '👍 良好！再巩固错题，考试稳过！';
+      } else {
+        scoreTip.textContent = '💪 加油！建议系统学习理论课程，多刷题库。超视距驾驶员需要80分及格。';
+      }
+      
+      scoreBox.classList.add('show');
+    }
+
+    // 重新开始
+    function restartQuiz() {
+      initQuiz();
+    }
+
+    // ===== 辅助功能 =====
+    // 打开地图导航
+    function openMap() {
+      const { latitude, longitude, address } = CONFIG;
+      const url = `https://uri.amap.com/navigation?from=0,0&to=${longitude},${latitude}&mode=car&policy=1&src=mypage&coordinate=gaode&callnative=1`;
+      window.open(url, '_blank');
+    }
+
+    // 一键拨号
+    function makeCall() {
+      window.location.href = `tel:${CONFIG.phone}`;
+    }
+
+    // 键盘导航支持（可选）
+    document.addEventListener('keydown', function(e) {
+      if (document.getElementById('quiz').style.display !== 'none') {
+        if (e.key === 'ArrowLeft' && !quizState.answered) prevQuestion();
+        if (e.key === 'ArrowRight' && quizState.answered) nextQuestion();
+        if (e.key >= '1' && e.key <= '4' && !quizState.answered) {
+          const idx = parseInt(e.key) - 1;
+          if (quizState.questions[quizState.currentIdx]?.options[idx]) {
+            selectOption(idx);
+          }
+        }
+        if (e.key === 'Enter' && !quizState.answered && quizState.selected !== null) {
+          submitAnswer();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
